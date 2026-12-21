@@ -107,8 +107,8 @@ wait $LAUNCH 2>/dev/null
 DIMS=$(identify -format "%wx%h" /tmp/bd-verify.png 2>/dev/null)
 COLORS=$(convert /tmp/bd-verify.png -format %k info:- 2>/dev/null)
 echo "  frame: ${DIMS:-none}, ${COLORS:-0} colors"
-if [ "${DIMS:-}" != "320x239" ] || [ "${COLORS:-0}" -lt 6 ]; then
-    echo "  render FAILED (want 320x239 and >= 6 colors)"
+if [ "${DIMS:-}" != "320x240" ] || [ "${COLORS:-0}" -lt 6 ]; then
+    echo "  render FAILED (want 320x240 and >= 6 colors)"
     # Each of these fails differently and all three land on "frame: none":
     # the emulator never started, it started and drew nothing, or the web
     # server never accepted a connection.
