@@ -1,5 +1,5 @@
 #!/bin/bash
-# Boot boulderdash.ps-exe headless and grab a frame.
+# Boot undermined.ps-exe headless and grab a frame.
 #
 # Two things this script refuses to get wrong, both learned the expensive way:
 #
@@ -16,15 +16,15 @@
 
 set -u
 
-OUT=${1:-/tmp/boulderdash.png}
+OUT=${1:-/tmp/undermined.png}
 PORT=${2:-8171}
 SETTLE=${3:-6}
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-# Which binary. `make DEMO=n` produces boulderdash-demo.ps-exe, which boots
+# Which binary. `make DEMO=n` produces undermined-demo.ps-exe, which boots
 # straight into a cave - the only way to photograph gameplay, since START cannot
 # be pressed in a headless emulator.
-EXE="$HERE/${BD_EXE:-boulderdash.ps-exe}"
+EXE="$HERE/${BD_EXE:-undermined.ps-exe}"
 REDUX=${REDUX:-/home/pixel/sources/pcsx-redux-wt/tetris-bg/pcsx-redux}
 
 if [ ! -f "$EXE" ]; then echo "no $EXE - build first"; exit 1; fi
@@ -34,7 +34,7 @@ echo "exe:    $EXE ($(stat -c %s "$EXE") bytes, $(date -u -d @$(stat -c %Y "$EXE
 rm -f "$OUT"
 
 xvfb-run -a "$REDUX" -run -stdout -webserver -webserver-port "$PORT" -interpreter \
-    -loadexe "$EXE" > /tmp/boulderdash-run.log 2>&1 &
+    -loadexe "$EXE" > /tmp/undermined-run.log 2>&1 &
 LAUNCH_PID=$!
 
 sleep "$SETTLE"
@@ -50,7 +50,7 @@ wait $LAUNCH_PID 2>/dev/null
 
 if [ ! -s "$OUT" ]; then
     echo "FAIL: no image came back"
-    tail -20 /tmp/boulderdash-run.log
+    tail -20 /tmp/undermined-run.log
     exit 1
 fi
 
@@ -61,7 +61,7 @@ convert "$OUT" -format %c histogram:info:- 2>/dev/null | sort -rn | head -8
 
 if [ "${COLORS:-1}" -lt 4 ]; then
     echo "FAIL: ${COLORS} distinct colors - grabbed before the guest drew, or it never drew"
-    tail -20 /tmp/boulderdash-run.log
+    tail -20 /tmp/undermined-run.log
     exit 1
 fi
 echo "OK"

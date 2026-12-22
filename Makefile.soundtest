@@ -1,4 +1,4 @@
-TARGET = boulderdash-soundtest
+TARGET = undermined-soundtest
 TYPE = ps-exe
 SRCS = soundtest.cpp sound.cpp
 CXXFLAGS = -std=c++20

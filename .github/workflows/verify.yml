@@ -44,7 +44,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: boulderdash
+          name: undermined
           path: |
-            boulderdash.ps-exe
+            undermined.ps-exe
             /tmp/bd-verify.png

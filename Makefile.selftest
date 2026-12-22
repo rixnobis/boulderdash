@@ -1,4 +1,4 @@
-TARGET = boulderdash-selftest
+TARGET = undermined-selftest
 TYPE = ps-exe
 SRCS = selftest.cpp cave.cpp levels.cpp
 CXXFLAGS = -std=c++20

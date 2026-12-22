@@ -98,7 +98,7 @@ uint16_t peakEnvelope(unsigned voice, unsigned samples) {
 }  // namespace
 
 int main() {
-    ramsyscall_printf("BOULDERDASH soundtest\n");
+    ramsyscall_printf("UNDERMINED soundtest\n");
     psyqo::SPU::initialize();
 
     static int16_t pcm[kMaxSamples];
@@ -143,6 +143,6 @@ int main() {
 
     (void)silenceAddr;
 
-    ramsyscall_printf("BOULDERDASH soundtest %s\n", g_failures == 0 ? "PASSED" : "FAILED");
+    ramsyscall_printf("UNDERMINED soundtest %s\n", g_failures == 0 ? "PASSED" : "FAILED");
     return g_failures == 0 ? 0 : 1;
 }

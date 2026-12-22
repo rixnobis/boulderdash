@@ -966,7 +966,7 @@ int main(int argc, char** argv) {
     if (argc >= 3 && strcmp(argv[1], "--emit") == 0) return emitTrace(argv[2]);
     if (argc >= 3 && strcmp(argv[1], "--emit-tape") == 0) return emitTape(argv[2]);
 
-    printf("BOULDERDASH rule tests\n");
+    printf("UNDERMINED rule tests\n");
     testFallIsOneCellPerTick();
     testRollPrefersLeft();
     testRollingBoulderIsFalling();

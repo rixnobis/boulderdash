@@ -69,7 +69,7 @@ Cave g_cave;
 }  // namespace
 
 int main() {
-    ramsyscall_printf("BOULDERDASH selftest\n");
+    ramsyscall_printf("UNDERMINED selftest\n");
 
     CaveSpec spec;
     spec.randomSeed = 0x2A;
@@ -132,6 +132,6 @@ int main() {
                           won ? "ESCAPED" : "did NOT escape");
         if (!won) failures++;
     }
-    ramsyscall_printf("BOULDERDASH selftest %s\n", failures == 0 ? "PASSED" : "FAILED");
+    ramsyscall_printf("UNDERMINED selftest %s\n", failures == 0 ? "PASSED" : "FAILED");
     return failures == 0 ? 0 : 1;
 }

@@ -1,4 +1,4 @@
-TARGET = boulderdash
+TARGET = undermined
 TYPE = ps-exe
 
 SRCS = \
@@ -16,7 +16,7 @@ CXXFLAGS = -std=c++20
 # produce the wrong binary and report success.
 ifdef DEMO
 CXXFLAGS += -DBD_DEMO_LEVEL=$(DEMO)
-TARGET = boulderdash-demo
+TARGET = undermined-demo
 # make DEMO=n DEATH=1 additionally drops a rock on the player, which is the only
 # way to photograph the death animation without a controller.
 ifdef DEATH

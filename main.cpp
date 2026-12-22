@@ -481,10 +481,9 @@ void SheetScene::frame() {
         auto& font = g_viewer.m_font;
         const psyqo::Color bright = {{.r = 240, .g = 220, .b = 120}};
         const psyqo::Color dim = {{.r = 190, .g = 190, .b = 200}};
-        font.chainprintf(gpu(), {{.x = 92, .y = 74}}, bright, "B O U L D E R");
-        font.chainprintf(gpu(), {{.x = 108, .y = 92}}, bright, "D A S H");
+        font.chainprintf(gpu(), {{.x = 84, .y = 84}}, bright, "U N D E R M I N E D");
         font.chainprintf(gpu(), {{.x = 60, .y = 128}}, dim, "DIG. COLLECT. GET OUT ALIVE.");
-        font.chainprintf(gpu(), {{.x = 44, .y = 152}}, dim, "PAD MOVES   X GRABS WITHOUT MOVING");
+        font.chainprintf(gpu(), {{.x = 52, .y = 152}}, dim, "PAD MOVES, X GRABS IN PLACE");
         // Blink, because a static prompt on a screen that is already moving
         // does not read as the thing you are supposed to press.
         if ((m_blink / 30) & 1) {

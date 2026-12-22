@@ -1,8 +1,9 @@
-# BOULDER DASH
+# UNDERMINED
 
-A Boulder Dash for the PlayStation, built on PSYQo.
+A digging game for the PlayStation, built on PSYQo and written by an AI. Dig for diamonds, and mind the rocks you
+undermine on the way.
 
-The 1984 rule set, implemented from documented behaviour and the C64
+It plays by the rules of Boulder Dash (1984), implemented from documented behaviour and the C64
 disassembly: row-major top-down scan, the moved-this-scan mark carried in the
 low bit of the element code, left-before-right rolling, butterflies that pay out
 in diamonds and fireflies that pay out in nothing, a magic wall on one global
@@ -16,7 +17,7 @@ cave data is not.
     make
 
 Needs `mipsel-none-elf-gcc` and the nugget submodule (pulled by `--recursive`;
-`git submodule update --init` if you forgot). Produces `boulderdash.ps-exe`.
+`git submodule update --init` if you forgot). Produces `undermined.ps-exe`.
 
     make DEMO=3            # boot straight into cave 3 instead of the title
     make DEMO=3 DEATH=1    # ...and drop a rock on the player, to see him die

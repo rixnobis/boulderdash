@@ -49,13 +49,13 @@ rm -f ./*.o ./*.dep
 make -f Makefile.soundtest -j"$(nproc)" >/dev/null 2>&1 || { echo "soundtest build FAILED"; exit 1; }
 rm -f ./*.o ./*.dep
 make -j"$(nproc)" >/dev/null 2>&1 || { echo "game rebuild FAILED"; exit 1; }
-for f in boulderdash.ps-exe boulderdash-selftest.ps-exe; do
+for f in undermined.ps-exe undermined-selftest.ps-exe; do
     echo "  $f  $(stat -c %s "$f") bytes  $(date -u -d @"$(stat -c %Y "$f")" -Iseconds)"
 done
 
 step "3/5 host vs R3000 differential"
 timeout 90 "$REDUX" -no-ui -run -stdout -testmode -interpreter $BIOSARG \
-    -loadexe boulderdash-selftest.ps-exe 2>&1 | grep -aE "BOULDERDASH|FAIL|ticks simulated|matches|playback"
+    -loadexe undermined-selftest.ps-exe 2>&1 | grep -aE "UNDERMINED|FAIL|ticks simulated|matches|playback"
 SELFTEST=${PIPESTATUS[0]}
 echo "  exit=$SELFTEST"
 [ "$SELFTEST" -eq 0 ] || FAIL=1
@@ -66,7 +66,7 @@ step "4/5 audio"
 # here - it reads back as whatever was last written, so it reports every sample
 # as never having played. The control inside the test is what catches that.
 timeout 90 "$REDUX" -no-ui -run -stdout -testmode -interpreter $BIOSARG \
-    -loadexe boulderdash-soundtest.ps-exe 2>&1 | grep -aE "BOULDERDASH|sfx |control|FAIL"
+    -loadexe undermined-soundtest.ps-exe 2>&1 | grep -aE "UNDERMINED|sfx |control|FAIL"
 SOUND=${PIPESTATUS[0]}
 echo "  exit=$SOUND"
 [ "$SOUND" -eq 0 ] || FAIL=1
@@ -83,7 +83,7 @@ step "5/5 render"
 # no GLX visual a 3.2 core context can match ("Couldn't find matching GLX
 # visual", measured on a runner 2026-09-21).
 xvfb-run -a -s "-screen 0 1280x1024x24" "$REDUX" -run -stdout -webserver -webserver-port 8299 -interpreter \
-    $BIOSARG -loadexe "$PWD/boulderdash.ps-exe" > /tmp/bd-verify.log 2>&1 &
+    $BIOSARG -loadexe "$PWD/undermined.ps-exe" > /tmp/bd-verify.log 2>&1 &
 LAUNCH=$!
 # Poll instead of sleeping on a guess. The still endpoint answers 200 with a
 # valid blank PNG well before the game has drawn anything, so the colour count
